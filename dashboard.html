@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finance Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Drawer Toggle (Top Left Button) -->
+<button id="drawer-toggle" class="drawer-toggle-btn">☰</button>
+
+  <div class="dashboard-container">
+    <!-- Sidebar Drawer -->
+    <nav class="sidebar drawer">
+      <h2>Finance Tracker</h2>
+      <ul class="nav-links">
+        <li data-tab="transactions" class="active">Transactions</li>
+        <li data-tab="summary">Summary</li>
+        <li data-tab="calendar">Monthly View</li>
+        <li data-tab="goals">Goals</li>
+        <li>
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggle-theme" />
+            <span class="slider"></span>
+          </label>
+        </li>
+      </ul>
+    </nav><!-- Main Content -->
+<main class="content">
+  <!-- Transactions -->
+  <section id="transactions" class="tab active">
+    <header class="tab-header">
+      <h1>Transactions</h1>
+      <button id="go-summary" class="btn primary" style="margin-left: auto;">Summary</button>
+    </header>
+
+    <form id="transaction-form" class="card form-card">
+      <div class="form-grid">
+        <input type="number" id="amount" placeholder="Amount (₹)" required />
+        <select id="type" required>
+          <option value="">Type</option>
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+        <input type="text" id="category" placeholder="Category" required />
+        <input type="date" id="date" required />
+        <input type="text" id="note" placeholder="Note (optional)" />
+      </div>
+      <button type="submit" class="btn primary">Add</button>
+    </form>
+
+    <div class="filter-bar">
+      <label for="filter-category">Filter by Category:</label>
+      <select id="filter-category">
+        <option value="all">All</option>
+      </select>
+    </div>
+
+    <ul id="transaction-list" class="transaction-list"></ul>
+  </section>
+
+  <!-- Summary -->
+  <section id="summary" class="tab" style="display: none;">
+    <header class="tab-header">
+      <h1>Summary</h1>
+    </header>
+    <div class="card">
+      <div class="summary-grid">
+        <div><strong>Total Income:</strong> ₹<span id="total-income">0</span></div>
+        <div><strong>Total Expense:</strong> ₹<span id="total-expense">0</span></div>
+        <div><strong>Balance:</strong> ₹<span id="balance">0</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Breakdown by Category</h2>
+      <canvas id="categoryChart"></canvas>
+    </div>
+    <!-- Daily Averages -->
+<div class="card">
+  <h2>Daily Averages</h2>
+  <div class="summary-grid">
+    <div><strong>Avg Income/Day:</strong> ₹<span id="avg-income">0</span></div>
+    <div><strong>Avg Expense/Day:</strong> ₹<span id="avg-expense">0</span></div>
+  </div>
+</div>
+
+<!-- Top Spending Category -->
+<div class="card">
+  <h2>Top Spending Category</h2>
+  <p id="top-category">Calculating...</p>
+</div>
+
+<!-- Forecast -->
+<div class="card">
+  <h2>Monthly Forecast</h2>
+  <p id="forecast">Analyzing...</p>
+</div>
+
+<!-- Tip of the Day -->
+<div class="card">
+  <h2>Tip of the Day</h2>
+  <p id="daily-tip">Loading tip...</p>
+</div>
+
+  </section>
+
+  <!-- Monthly View (Calendar) -->
+  <section id="calendar" class="tab" style="display: none;">
+    <header class="tab-header">
+      <h1>Monthly View</h1>
+    </header>
+    <div class="card">
+      <div id="calendar-grid" class="calendar-grid">
+        <!-- Calendar view will be populated dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Goals -->
+  <section id="goals" class="tab" style="display: none;">
+    <header class="tab-header">
+      <h1>Goal Tracker</h1>
+    </header>
+    <div class="card">
+      <form id="goal-form">
+        <label for="monthly-goal">Monthly Savings Goal (₹):</label>
+        <input type="number" id="monthly-goal" required />
+        <button type="submit" class="btn primary">Set Goal</button>
+      </form>
+      <div class="goal-progress">
+        <p>Goal: ₹<span id="goal-value">0</span></p>
+        <p>Saved: ₹<span id="goal-progress">0</span></p>
+        <progress id="goal-bar" value="0" max="100"></progress>
+      </div>
+    </div>
+  </section>
+</main>
+
+  </div>  <script src="script.js"></script></body>
+</html>
